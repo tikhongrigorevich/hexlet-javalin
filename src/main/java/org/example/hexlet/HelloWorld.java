@@ -11,6 +11,12 @@ public class HelloWorld {
                             config.bundledPlugins.enableDevLogging();
                             // Описываем, что загрузится по адресу /
                             config.routes.get("/", ctx -> ctx.result("Hello World"));
+                            config.routes.get("/users", ctx -> ctx.result("GET /users"));
+                            config.routes.post("/users", ctx -> ctx.result("POST /users"));
+                            config.routes.get("/hello", ctx -> {
+                                var page = ctx.queryParamAsClass("name", String.class).getOrDefault("World");
+                                ctx.result("Hello, " + page + "!");
+                            });
                         });
         app.start(7070); // Стартуем веб-сервер
     }
