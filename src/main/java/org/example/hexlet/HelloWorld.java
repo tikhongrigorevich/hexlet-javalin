@@ -17,6 +17,11 @@ public class HelloWorld {
                                 var page = ctx.queryParamAsClass("name", String.class).getOrDefault("World");
                                 ctx.result("Hello, " + page + "!");
                             });
+                            config.routes.get("/users/{id}/post/{postId}", ctx -> {
+                                var id = ctx.pathParamAsClass("id", Long.class).get();
+                                var postId = ctx.pathParamAsClass("postId", Long.class).get();
+                                ctx.result("User ID " + id + " Post ID " + postId);
+                                    });
                         });
         app.start(7070); // Стартуем веб-сервер
     }
